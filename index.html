@@ -1,0 +1,493 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给我最爱的你 ❤️</title>
+<style>
+/* ===== Reset & Base ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  background:linear-gradient(135deg,#fce4ec 0%,#f8bbd0 30%,#f48fb1 60%,#fce4ec 100%);
+  background-attachment:fixed;
+  color:#4a2040;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+a{color:#d81b60;text-decoration:none}
+
+/* ===== Floating Hearts ===== */
+.hearts-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.heart{
+  position:absolute;font-size:24px;opacity:0;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(110vh) scale(.5) rotate(0deg);opacity:1}
+  80%{opacity:.6}
+  100%{transform:translateY(-10vh) scale(1.2) rotate(360deg);opacity:0}
+}
+
+/* ===== Sections ===== */
+section{position:relative;z-index:1;padding:3rem 1.5rem}
+.container{max-width:600px;margin:0 auto}
+
+/* ===== Hero ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;flex-direction:column;
+}
+.hero .moon{
+  font-size:5rem;animation:pulse 2s ease-in-out infinite;margin-bottom:1rem;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+.hero h1{
+  font-size:2.5rem;font-weight:900;color:#880e4f;
+  margin-bottom:.5rem;line-height:1.3;
+}
+.hero .subtitle{
+  font-size:1.1rem;color:#ad1457;margin-bottom:2rem;min-height:1.5em;
+}
+.hero .subtitle .cursor{
+  display:inline-block;width:2px;height:1.2em;background:#d81b60;
+  margin-left:2px;animation:blink .8s infinite;vertical-align:text-bottom;
+}
+@keyframes blink{50%{opacity:0}}
+.hero .scroll-hint{
+  position:absolute;bottom:2rem;font-size:2rem;
+  animation:bounce 2s infinite;color:#d81b60;opacity:.7;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+/* ===== Love Letter ===== */
+.love-letter{
+  background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+  border-radius:20px;padding:2.5rem 2rem;text-align:center;
+  box-shadow:0 8px 32px rgba(136,14,79,.15);
+  border:2px solid rgba(216,27,96,.2);
+  margin:2rem 0;
+}
+.love-letter .envelope{font-size:3rem;margin-bottom:1rem}
+.love-letter h2{font-size:1.6rem;color:#880e4f;margin-bottom:1.5rem}
+.love-letter p{
+  font-size:1.05rem;line-height:2;color:#6a1b3a;
+  text-align:left;text-indent:2em;
+}
+
+/* ===== Memories Timeline ===== */
+.section-title{
+  text-align:center;font-size:1.8rem;color:#880e4f;
+  margin-bottom:2.5rem;font-weight:900;
+}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{
+  content:"";position:absolute;left:8px;top:0;bottom:0;
+  width:2px;background:linear-gradient(to bottom,transparent,#e91e63,#e91e63,transparent);
+}
+.timeline-item{
+  position:relative;margin-bottom:2rem;padding-left:1.5rem;
+  opacity:0;transform:translateX(-20px);
+  transition:all .6s ease;
+}
+.timeline-item.visible{opacity:1;transform:translateX(0)}
+.timeline-item::before{
+  content:"";position:absolute;left:-20px;top:6px;
+  width:14px;height:14px;border-radius:50%;
+  background:#e91e63;border:3px solid #fce4ec;
+  box-shadow:0 0 0 3px rgba(233,30,99,.2);
+}
+.timeline-item .date{
+  font-size:.8rem;color:#ad1457;font-weight:700;margin-bottom:.25rem;
+}
+.timeline-item .event{
+  background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+  border-radius:12px;padding:1rem 1.25rem;
+  box-shadow:0 2px 12px rgba(136,14,79,.1);
+  font-size:.95rem;line-height:1.6;
+}
+
+/* ===== Photo Wall ===== */
+.photo-wall{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;
+  margin:2rem 0;
+}
+.photo-card{
+  background:rgba(255,255,255,.9);border-radius:12px;
+  padding:.5rem .5rem 1rem;text-align:center;
+  box-shadow:0 4px 16px rgba(136,14,79,.1);
+  transition:transform .3s;cursor:pointer;
+}
+.photo-card:hover{transform:scale(1.03) rotate(-1deg)}
+.photo-card .photo-placeholder{
+  width:100%;aspect-ratio:1;border-radius:8px;
+  background:linear-gradient(135deg,#f8bbd0,#f48fb1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;margin-bottom:.5rem;
+}
+
+.photo-card .photo-img{
+  width:100%;aspect-ratio:1;border-radius:8px;
+  object-fit:cover;
+}
+.photo-card .caption{font-size:.85rem;color:#880e4f;font-weight:600}
+
+/* ===== Countdown ===== */
+.countdown-section{text-align:center}
+.countdown-box{
+  background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+  border-radius:20px;padding:2rem;display:inline-block;
+  box-shadow:0 8px 32px rgba(136,14,79,.15);
+  border:2px solid rgba(216,27,96,.2);
+}
+.countdown-box .days-label{font-size:1rem;color:#ad1457;margin-bottom:.5rem}
+.countdown-box .days-number{
+  font-size:4rem;font-weight:900;color:#d81b60;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.countdown-box .days-unit{font-size:1rem;color:#ad1457;margin-top:.25rem}
+
+/* ===== Surprise Button ===== */
+.surprise-btn{
+  display:block;margin:3rem auto;padding:1rem 2.5rem;
+  background:linear-gradient(135deg,#f06292,#e91e63);
+  color:#fff;border:none;border-radius:50px;font-size:1.1rem;
+  font-weight:700;cursor:pointer;font-family:inherit;
+  box-shadow:0 4px 20px rgba(233,30,99,.4);
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.surprise-btn:hover{
+  transform:translateY(-2px);box-shadow:0 6px 28px rgba(233,30,99,.5);
+}
+.surprise-btn:active{transform:scale(.96)}
+
+/* ===== Modal ===== */
+.modal-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.6);display:flex;align-items:center;
+  justify-content:center;z-index:1000;opacity:0;pointer-events:none;
+  transition:opacity .4s;
+}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal-content{
+  background:#fff;border-radius:20px;padding:2.5rem 2rem;
+  text-align:center;max-width:400px;width:90%;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  transform:scale(.8);transition:transform .4s;
+}
+.modal-overlay.show .modal-content{transform:scale(1)}
+.modal-content .big-heart{font-size:5rem;animation:pulse 1s infinite}
+.modal-content h3{font-size:1.5rem;color:#880e4f;margin:1rem 0}
+.modal-content p{color:#6a1b3a;line-height:1.8;margin-bottom:1.5rem}
+.modal-content .close-btn{
+  padding:.6rem 2rem;background:#e91e63;color:#fff;
+  border:none;border-radius:50px;cursor:pointer;font-size:1rem;
+  font-family:inherit;font-weight:600;
+}
+
+/* ===== Music Toggle ===== */
+.music-toggle{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.9);border:2px solid rgba(216,27,96,.3);
+  cursor:pointer;font-size:1.5rem;display:flex;align-items:center;
+  justify-content:center;box-shadow:0 4px 12px rgba(136,14,79,.2);
+  transition:all .3s;
+}
+.music-toggle:hover{transform:scale(1.1)}
+.music-toggle.playing{animation:musicPulse 1.5s infinite}
+@keyframes musicPulse{
+  0%,100%{box-shadow:0 4px 12px rgba(136,14,79,.2)}
+  50%{box-shadow:0 4px 24px rgba(233,30,99,.4)}
+}
+
+/* ===== Responsive ===== */
+@media(max-width:480px){
+  .hero h1{font-size:1.8rem}
+  .photo-wall{grid-template-columns:repeat(2,1fr);gap:.75rem}
+  .love-letter{padding:1.5rem 1.25rem}
+}
+
+/* ===== Fireworks (click surprise) ===== */
+.firework{
+  position:fixed;pointer-events:none;z-index:999;
+  width:8px;height:8px;border-radius:50%;
+  animation:fireworkBurst .8s ease-out forwards;
+}
+@keyframes fireworkBurst{
+  0%{transform:scale(0);opacity:1}
+  100%{transform:scale(15);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts-container" id="hearts"></div>
+
+<!-- Music toggle -->
+<button class="music-toggle" id="musicBtn" title="点我播放音乐 🎵">🎵</button>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="moon">🌙</div>
+  <h1>遇见你<br>是我最大的幸运</h1>
+  <p class="subtitle">
+    <span id="typingText"></span><span class="cursor"></span>
+  </p>
+  <div class="scroll-hint">💕</div>
+</section>
+
+<!-- Love Letter -->
+<section>
+  <div class="container">
+    <div class="love-letter">
+      <div class="envelope">💌</div>
+      <h2>写给你</h2>
+      <p>蓝蓝嘟，大学开学的时候认识你，大概是这辈子最走运的事了。你傻乎乎的样子真的很可爱，有时候就想什么都不干，光看着你就够了。</p>
+      <p>有些话当面不好意思说，那就写在这里吧——我爱你。❤️</p>
+    </div>
+  </div>
+</section>
+
+<!-- Countdown -->
+<section class="countdown-section">
+  <div class="container">
+    <h2 class="section-title">我们已经在一起</h2>
+    <div class="countdown-box">
+      <div class="days-number" id="daysCount">0</div>
+      <div class="days-unit">天 ❤️</div>
+    </div>
+  </div>
+</section>
+
+<!-- Memories Timeline -->
+<section>
+  <div class="container">
+    <h2 class="section-title">我们的故事</h2>
+    <div class="timeline" id="timeline">
+      <div class="timeline-item">
+        <div class="date">💫 第一次相遇</div>
+        <div class="event">那是大学生活刚开始时候，在17生公宿舍楼下和调皮的你相遇，命运让我们安排在茫茫人海中。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="date">💘 第一次约会</div>
+        <div class="event">那是在周五晚上，我迫不及待找时间和你溜达，小心翼翼地抱你。</div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="date">🎄 一起过的节日</div>
+        <div class="event">一起倒数跨年。许下的愿望里，每一个都有你。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="date">🌟 现在 & 未来</div>
+        <div class="event">想和你一起做的事还有很多很多——一起旅行、一起养猫、一起变老。余生很长，我想和你慢慢走。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Photo Wall -->
+<section>
+  <div class="container">
+    <h2 class="section-title">我们的回忆 📸</h2>
+    <p style="text-align:center;color:#ad1457;margin-bottom:1.5rem;font-size:.9rem">
+      </p>
+    <div class="photo-wall">
+      <div class="photo-card" onclick="sparkle(event)">
+        <img src="62910cc1697ddac98d7c6cafecbed4b5.jpg" alt="最美的你" class="photo-img">
+        
+      </div>
+      <div class="photo-card" onclick="sparkle(event)">
+        <img src="7b74fa3f8b9616fa0eb8bab48753ebe5.jpg" alt="你笑的时候" class="photo-img">
+        
+      </div>
+      <div class="photo-card" onclick="sparkle(event)">
+        <img src="7cfb156573533e8a14eb2c718f08ec17.jpg" alt="一起吃的美食" class="photo-img">
+        
+      </div>
+      <div class="photo-card" onclick="sparkle(event)">
+        <img src="a74cd27f5e72f9bed9ad3554d4c1568b.jpg" alt="我们的合照" class="photo-img">
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Surprise -->
+<section style="text-align:center">
+  <button class="surprise-btn" onclick="showSurprise()">💝 点我有惊喜</button>
+</section>
+
+<!-- Surprise Modal -->
+<div class="modal-overlay" id="surpriseModal">
+  <div class="modal-content">
+    <div class="big-heart">💖</div>
+    <h3>我想对你说</h3>
+    <p>在这个世界上，有70亿人，而我偏偏遇见了你。这不是偶然，是命中注定。你是我平凡人生里最闪亮的奇迹。不管未来怎样，我都想牵着你的手，一直走下去。</p>
+    <p style="font-size:1.5rem">我爱你 ❤️</p>
+    <button class="close-btn" onclick="closeSurprise()">我也爱你 💕</button>
+  </div>
+</div>
+
+<footer style="text-align:center;padding:2rem;color:#ad1457;font-size:.85rem;position:relative;z-index:1">
+  用 ❤️ 为你而做 · <span id="currentYear"></span>
+</footer>
+
+<script>
+// ===== Typing Effect =====
+const phrases = [
+  "谢谢你来到我的世界 ✨",
+  "你是上天给我最好的礼物 🎁",
+  "每天睁开眼第一个想到的就是你 ☀️",
+  "有你在的每一天都很甜 🍬",
+  "我爱你，比昨天多一点，比明天少一点 💕"
+];
+let phraseIdx = 0, charIdx = 0, isDeleting = false;
+const typingText = document.getElementById("typingText");
+
+function typeEffect() {
+  const current = phrases[phraseIdx];
+  if (isDeleting) {
+    typingText.textContent = current.substring(0, charIdx - 1);
+    charIdx--;
+  } else {
+    typingText.textContent = current.substring(0, charIdx + 1);
+    charIdx++;
+  }
+  if (!isDeleting && charIdx === current.length) {
+    setTimeout(() => { isDeleting = true; }, 2000);
+  } else if (isDeleting && charIdx === 0) {
+    isDeleting = false;
+    phraseIdx = (phraseIdx + 1) % phrases.length;
+  }
+  const speed = isDeleting ? 50 : 100;
+  setTimeout(typeEffect, speed);
+}
+typeEffect();
+
+// ===== Floating Hearts =====
+const heartsContainer = document.getElementById("hearts");
+const heartEmojis = ["❤️","💕","💖","💗","💝","💘","🌸","✨","💫"];
+
+function createHeart() {
+  const heart = document.createElement("span");
+  heart.className = "heart";
+  heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.fontSize = (16 + Math.random() * 28) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 8) + "s";
+  heart.style.animationDelay = Math.random() * 3 + "s";
+  heartsContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), 12000);
+}
+setInterval(createHeart, 600);
+for (let i = 0; i < 10; i++) setTimeout(createHeart, i * 300);
+
+// ===== Countdown =====
+const startDate = new Date("2024-11-20"); // 改成你们的纪念日!
+function updateCountdown() {
+  const now = new Date();
+  const diff = Math.floor((now - startDate) / (1000 * 60 * 60 * 24));
+  const el = document.getElementById("daysCount");
+  if (el) el.textContent = diff;
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+// ===== Timeline Scroll Animation =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll(".timeline-item").forEach(item => observer.observe(item));
+
+// ===== Surprise Modal =====
+function showSurprise() {
+  document.getElementById("surpriseModal").classList.add("show");
+  createFireworks();
+}
+function closeSurprise() {
+  document.getElementById("surpriseModal").classList.remove("show");
+}
+
+// ===== Fireworks =====
+function createFireworks() {
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const fw = document.createElement("div");
+      fw.className = "firework";
+      fw.style.left = (20 + Math.random() * 60) + "%";
+      fw.style.top = (20 + Math.random() * 60) + "%";
+      fw.style.background = ["#e91e63","#f48fb1","#ff6090","#ffd54f","#fff"][Math.floor(Math.random()*5)];
+      fw.style.width = fw.style.height = (6 + Math.random() * 10) + "px";
+      document.body.appendChild(fw);
+      setTimeout(() => fw.remove(), 800);
+    }, i * 50);
+  }
+}
+
+// ===== Sparkle on photo click =====
+function sparkle(e) {
+  for (let i = 0; i < 8; i++) {
+    const sp = document.createElement("div");
+    sp.className = "firework";
+    sp.style.left = e.clientX + "px";
+    sp.style.top = e.clientY + "px";
+    sp.style.background = ["#e91e63","#f48fb1","#ffd54f"][Math.floor(Math.random()*3)];
+    sp.style.width = "6px"; sp.style.height = "6px";
+    sp.style.marginLeft = (Math.random()*60-30) + "px";
+    sp.style.marginTop = (Math.random()*60-30) + "px";
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 800);
+  }
+}
+
+// ===== Music Toggle (simple beep melody) =====
+const musicBtn = document.getElementById("musicBtn");
+let audioCtx = null, isPlaying = false, musicInterval = null;
+const melody = [523,659,784,659,523,587,523,440,494,523,587,523,440,392];
+const noteDuration = 280;
+
+musicBtn.addEventListener("click", () => {
+  if (isPlaying) {
+    if (musicInterval) clearInterval(musicInterval);
+    if (audioCtx) audioCtx.close();
+    audioCtx = null; isPlaying = false; musicInterval = null;
+    musicBtn.textContent = "🎵";
+    musicBtn.classList.remove("playing");
+  } else {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    isPlaying = true;
+    musicBtn.textContent = "🎶";
+    musicBtn.classList.add("playing");
+    let noteIdx = 0;
+    musicInterval = setInterval(() => {
+      if (!isPlaying || !audioCtx) { clearInterval(musicInterval); return; }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.frequency.value = melody[noteIdx % melody.length];
+      osc.type = "sine";
+      gain.gain.setValueAtTime(.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + noteDuration/1000);
+      osc.start();
+      osc.stop(audioCtx.currentTime + noteDuration/1000);
+      noteIdx++;
+    }, noteDuration);
+  }
+});
+
+// ===== Footer Year =====
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
